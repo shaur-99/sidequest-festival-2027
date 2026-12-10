@@ -1,6 +1,6 @@
 # AGENTS.md: event website template
 
-Event website for a music or culture festival, with lineup, schedule, venue zones and tickets. One file, `index.html`, with inline CSS and scripts, no JavaScript libraries: the scroll motion is CSS scroll-driven animations plus a small inline motion kit; no build step, and none is needed for copy, colour or photo edits. A GSAP build of the same page is `index.gsap.html` (GSAP 3.13.0, ScrollTrigger, Lenis 1.3.27 from jsDelivr): edit one of the two, not both.
+Event website for a music or culture festival, with lineup, schedule, venue zones and tickets. One file, `index.html`, with inline CSS and scripts, no JavaScript libraries: the scroll motion is CSS scroll-driven animations plus a small inline motion kit; no build step, and none is needed for copy, colour or photo edits.
 
 ## Files
 Edit these files, not a page fetched by URL (that arrives as a summary).

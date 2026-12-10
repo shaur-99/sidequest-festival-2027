@@ -45,7 +45,4 @@ The opening hero uses the owner-provided `sidequest-neon-nightclub-lounge.png`; 
 
 ## Libraries
 
-`index.html` uses none. `index.gsap.html` uses:
-
-- GSAP 3.13.0, GreenSock, standard "no charge" license: https://gsap.com/standard-license
-- Lenis 1.3.27, darkroom.engineering, MIT: https://github.com/darkroomengineering/lenis
+`index.html` uses none.
