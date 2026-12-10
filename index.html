@@ -973,6 +973,7 @@ button { font: inherit; color: inherit; }
 #opening .op-meta { display: flex; gap: 40px; }
 #opening .op-meta dd { font-size: 15px; font-weight: 500; }
 #opening .op-meta dt { opacity: .78; }
+#opening .op-count__time { font-variant-numeric: tabular-nums; }
 #opening .op-title { grid-column: 1 / -1; grid-row: 3; font-size: min(17vw, calc((100vw - 2 * var(--space-1) - 2 * var(--space-2)) / (var(--len) * .52))); margin-left: -.04em; white-space: nowrap;
   background-image: linear-gradient(95deg, color-mix(in srgb, var(--color-6) 88%, transparent) 0%, color-mix(in srgb, var(--color-3) 94%, transparent) 26%, var(--color-3) 46%, color-mix(in srgb, var(--color-5) 92%, transparent) 70%, color-mix(in srgb, var(--color-2) 90%, transparent) 100%);
   background-size: 180% 100%; background-position: 20% 0; }
@@ -1592,6 +1593,9 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <div><dt class="m-text-4">Dates</dt><dd>Sat, Jan 2nd 2027</dd></div>
         <div><dt class="m-text-4">Venue</dt><dd>Mansions, Potts Point</dd></div>
       </dl>
+      <dl class="op-meta op-count">
+        <div><dt class="m-text-4" id="op-count-label">Tickets drop in</dt><dd class="op-count__time" role="timer" aria-labelledby="op-count-label">–</dd></div>
+      </dl>
     </div>
     <h1 class="op-title m-text-2" id="opening-title" style="--len:10"><span class="op-word op-word--a">2027</span> <span class="op-word op-word--b">IS</span> <span class="op-word op-word--c">ON</span></h1>
     <div class="op-lower">
@@ -1622,26 +1626,32 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   const title = document.getElementById('tix-title');
   let timer;
   const pad = n => String(n).padStart(2, '0');
+  const inline = document.querySelector('.op-count__time');
+  const inlineLabel = document.getElementById('op-count-label');
   const tick = () => {
     const left = Math.max(0, drop - Date.now());
     const sec = Math.floor(left / 1000);
-    nums.d.textContent = pad(Math.floor(sec / 86400));
-    nums.h.textContent = pad(Math.floor(sec / 3600) % 24);
-    nums.m.textContent = pad(Math.floor(sec / 60) % 60);
-    nums.s.textContent = pad(sec % 60);
-    if (!left) { dialog.classList.add('is-live'); title.textContent = 'Tickets are live'; clearInterval(timer); }
+    const d = Math.floor(sec / 86400), h = Math.floor(sec / 3600) % 24, m = Math.floor(sec / 60) % 60, s = sec % 60;
+    nums.d.textContent = pad(d); nums.h.textContent = pad(h); nums.m.textContent = pad(m); nums.s.textContent = pad(s);
+    inline.textContent = `${d}d ${pad(h)}h ${pad(m)}m ${pad(s)}s`;
+    if (!left) {
+      dialog.classList.add('is-live'); title.textContent = 'Tickets are live';
+      inlineLabel.textContent = 'Tickets'; inline.textContent = 'On sale now';
+      clearInterval(timer);
+    }
   };
+  tick(); timer = setInterval(tick, 1000);
   const open = event => {
     event.preventDefault();
     document.getElementById('menu').hidden = true;
-    tick(); clearInterval(timer); timer = setInterval(tick, 1000);
+    tick();
     window.motionKit?.wheel?.stop();
     dialog.showModal();
   };
   document.querySelectorAll('a[href="#tickets"]').forEach(link => link.addEventListener('click', open));
   dialog.querySelector('.tix__close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-  dialog.addEventListener('close', () => { clearInterval(timer); window.motionKit?.wheel?.start(); });
+  dialog.addEventListener('close', () => window.motionKit?.wheel?.start());
 })();
 </script>
 <script data-8b-part="section-script:navigation">
