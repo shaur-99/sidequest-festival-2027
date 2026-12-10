@@ -1541,6 +1541,25 @@ button { font: inherit; color: inherit; }
 }
 /* Only the first screen is kept: hold the opening still instead of running its scroll motion. */
 [data-8b-live] #opening .op-zoom, [data-8b-live] #opening .op-word, [data-8b-live] #opening .op-upper, [data-8b-live] #opening .op-lower { animation-name: none; }
+@layer sections {
+/* tickets: countdown popup opened by every "Tickets" button */
+.tix { width: min(520px, calc(100vw - 32px)); max-width: none; margin: auto; padding: clamp(28px, 4vw, 44px); border: 1px solid color-mix(in srgb, var(--color-3) 14%, transparent); border-radius: 14px; background: var(--color-4); color: var(--color-3); }
+.tix::backdrop { background: color-mix(in srgb, var(--color-4) 55%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.tix__close { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-color: color-mix(in srgb, var(--color-3) 28%, transparent); }
+.tix__close svg { width: 16px; height: 16px; }
+.tix__eyebrow { opacity: .62; }
+.tix__clock { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 2vw, 20px); margin: 26px 0 30px; }
+.tix__num { display: block; font-family: var(--font-1); font-size: clamp(38px, 9vw, 68px); font-weight: 500; line-height: .9; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.tix__unit { display: block; margin-top: 10px; opacity: .55; }
+.tix__when { padding-top: 18px; border-top: 1px solid color-mix(in srgb, var(--color-3) 14%, transparent); opacity: .75; }
+.tix.is-live .tix__clock { opacity: .35; }
+@media (prefers-reduced-motion: no-preference) {
+  .tix[open] { animation: tix-in .4s cubic-bezier(.2,.7,.2,1); }
+  .tix[open]::backdrop { animation: tix-fade .4s ease; }
+}
+@keyframes tix-in { from { opacity: 0; translate: 0 14px; } }
+@keyframes tix-fade { from { opacity: 0; } }
+}
 </style>
 <script data-8b-part="motion-gate">
 if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline: view()')) document.documentElement.setAttribute('data-8b-live', '');
@@ -1584,6 +1603,47 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </div>
 </section>
 </main>
+<dialog class="tix" id="tickets-dialog" aria-labelledby="tix-title">
+  <button class="m-iconbtn tix__close" type="button" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <p class="m-text-4 tix__eyebrow" id="tix-title">Tickets drop in</p>
+  <div class="tix__clock" role="timer">
+    <div><span class="tix__num" data-unit="d">00</span><span class="m-text-4 tix__unit">Days</span></div>
+    <div><span class="tix__num" data-unit="h">00</span><span class="m-text-4 tix__unit">Hours</span></div>
+    <div><span class="tix__num" data-unit="m">00</span><span class="m-text-4 tix__unit">Minutes</span></div>
+    <div><span class="tix__num" data-unit="s">00</span><span class="m-text-4 tix__unit">Seconds</span></div>
+  </div>
+  <p class="m-text-4 tix__when"><time datetime="2026-12-12T17:00:00+11:00">Saturday 12 December · 5 PM Sydney time</time></p>
+</dialog>
+<script data-8b-part="section-script:tickets">
+(() => {
+  const dialog = document.getElementById('tickets-dialog');
+  const drop = new Date(dialog.querySelector('time').dateTime).getTime();
+  const nums = Object.fromEntries([...dialog.querySelectorAll('[data-unit]')].map(el => [el.dataset.unit, el]));
+  const title = document.getElementById('tix-title');
+  let timer;
+  const pad = n => String(n).padStart(2, '0');
+  const tick = () => {
+    const left = Math.max(0, drop - Date.now());
+    const sec = Math.floor(left / 1000);
+    nums.d.textContent = pad(Math.floor(sec / 86400));
+    nums.h.textContent = pad(Math.floor(sec / 3600) % 24);
+    nums.m.textContent = pad(Math.floor(sec / 60) % 60);
+    nums.s.textContent = pad(sec % 60);
+    if (!left) { dialog.classList.add('is-live'); title.textContent = 'Tickets are live'; clearInterval(timer); }
+  };
+  const open = event => {
+    event.preventDefault();
+    document.getElementById('menu').hidden = true;
+    tick(); clearInterval(timer); timer = setInterval(tick, 1000);
+    window.motionKit?.wheel?.stop();
+    dialog.showModal();
+  };
+  document.querySelectorAll('a[href="#tickets"]').forEach(link => link.addEventListener('click', open));
+  dialog.querySelector('.tix__close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', () => { clearInterval(timer); window.motionKit?.wheel?.start(); });
+})();
+</script>
 <script data-8b-part="section-script:navigation">
 (() => {
   const nav = document.getElementById('navigation');
