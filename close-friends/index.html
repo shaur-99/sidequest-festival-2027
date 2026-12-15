@@ -1125,7 +1125,7 @@ button { font: inherit; color: inherit; }
 .shop[open] { display: flex; flex-direction: column; }
 .shop::backdrop { background: color-mix(in srgb, var(--color-4) 55%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .shop__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 14px 14px clamp(20px, 3vw, 28px); }
-.shop__head .tix__close { position: static; }
+.shop__head .tix__close { position: relative; top: auto; right: auto; }
 .shop__body { flex: 1; min-height: 240px; overflow-y: auto; -webkit-overflow-scrolling: touch; background: #fff; color: #1c0509; }
 .shop__body .tt-widget-fallback { padding: 28px; }
 .shop__body .tt-widget-fallback a { color: #c8102e; }
