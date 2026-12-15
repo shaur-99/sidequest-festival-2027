@@ -6,7 +6,7 @@ Third-party photos, fonts and libraries used by `index.html`.
 
 Loaded from images.unsplash.com. Free to use under the [Unsplash License](https://unsplash.com/license); not covered by this template's MIT license.
 
-The opening hero uses the owner-provided `sidequest-neon-nightclub-lounge.png`; its copyright and usage rights remain with its owner.
+The opening hero uses the owner-provided `sidequest-hero.webp` and `sidequest-hero.jpg` (and the link-preview crop `og-image.jpg`); its copyright and usage rights remain with its owner.
 
 | # | Photo | Author | Used in |
 |---|---|---|---|
