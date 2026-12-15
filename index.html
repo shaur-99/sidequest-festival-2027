@@ -1073,6 +1073,25 @@ button { font: inherit; color: inherit; }
 @keyframes tix-in { from { opacity: 0; translate: 0 14px; } }
 @keyframes tix-fade { from { opacity: 0; } }
 }
+@layer sections {
+/* Phone: keep the earlier look (framed photo, centred one-line countdown, no wordmark); the new layout above is for tablets and desktops. */
+@media (max-width: 860px) {
+  #opening { margin: var(--space-1) var(--space-1) var(--space-1); }
+  #opening .op-shade { background: transparent; }
+  #opening .op-brand { display: none; }
+  #opening .op-meta dd { margin-top: 0; font-size: 15px; }
+  #opening .op-count { justify-self: center; margin-top: clamp(14px, 3.5svh, 40px); text-align: center; text-shadow: none; }
+  #opening .op-count__label { font-size: 13px; opacity: .78; }
+  #opening .op-count__clock { justify-content: center; gap: .26em; margin-top: 10px; font-size: clamp(40px, 7.5vw, 104px); }
+  #opening .op-count__num { font-size: 1em; line-height: .95; letter-spacing: -.04em; }
+  #opening .op-count__num[data-unit="d"]::after { content: "d"; }
+  #opening .op-count__num[data-unit="h"]::after { content: "h"; }
+  #opening .op-count__num[data-unit="m"]::after { content: "m"; }
+  #opening .op-count__num[data-unit="s"]::after { content: "s"; }
+  #opening .op-count__unit { display: none; }
+  #opening .op-tag { max-width: 32ch; font-size: inherit; line-height: inherit; }
+}
+}
 </style>
 <script data-8b-part="motion-gate">
 if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline: view()')) document.documentElement.setAttribute('data-8b-live', '');
