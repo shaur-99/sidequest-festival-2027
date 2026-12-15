@@ -46,3 +46,7 @@ The opening hero uses the owner-provided `sidequest-hero.webp` and `sidequest-he
 ## Libraries
 
 `index.html` uses none.
+
+## Wordmark font
+
+The SIDEQUEST wordmark uses Estrella Early (`fonts/estrella-early.woff2`), from OnlineWebFonts, licensed CC BY 4.0. The page shows its credit line: "Icons made from svg icons (https://www.onlinewebfonts.com/icon) is licensed by CC BY 4.0".
