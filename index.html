@@ -1092,6 +1092,17 @@ button { font: inherit; color: inherit; }
   #opening .op-tag { max-width: 32ch; font-size: inherit; line-height: inherit; }
 }
 }
+@layer sections {
+/* Main Get tickets button: bigger on tablets and desktops, with an arrow. Phones keep the standard size. */
+#opening .op-cta__arrow { position: relative; margin-left: 10px; transition: translate .35s cubic-bezier(.2,.7,.2,1); }
+@media (hover: hover) { #opening .op-cta:hover .op-cta__arrow { translate: 4px 0; } }
+@media (min-width: 861px) {
+  #opening .op-cta { min-height: 64px; padding: 0 36px; font-size: 19px; }
+}
+@media (max-width: 860px) {
+  #opening .op-cta__arrow { display: none; }
+}
+}
 </style>
 <script data-8b-part="motion-gate">
 if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline: view()')) document.documentElement.setAttribute('data-8b-live', '');
@@ -1129,7 +1140,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <div class="op-lower">
       <p class="op-tag">Hip-hop and R&amp;B, all night, in the heart of Potts Point.</p>
       <div class="op-actions">
-        <a class="m-btn" href="#tickets"><span class="m-btn__label">Get tickets</span></a>
+        <a class="m-btn op-cta" href="#tickets"><span class="m-btn__label">Get tickets</span><span class="op-cta__arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
   </div>
