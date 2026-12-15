@@ -1121,15 +1121,17 @@ button { font: inherit; color: inherit; }
 }
 @layer sections {
 /* Ticket shop popup (close-friends page): the Ticket Tailor widget in a dialog styled like the countdown popup. */
-.shop { width: min(760px, calc(100vw - 24px)); max-width: none; max-height: calc(100svh - 24px); margin: auto; padding: 0; border: 1px solid color-mix(in srgb, var(--color-3) 14%, transparent); border-radius: 14px; background: var(--color-4); color: var(--color-3); overflow: hidden; }
+.shop { width: min(760px, calc(100vw - 24px)); max-width: none; height: min(860px, calc(100svh - 48px)); max-height: none; margin: auto; padding: 0; border: 1px solid color-mix(in srgb, var(--color-3) 14%, transparent); border-radius: 14px; background: var(--color-4); color: var(--color-3); overflow: hidden; }
 .shop[open] { display: flex; flex-direction: column; }
 .shop::backdrop { background: color-mix(in srgb, var(--color-4) 55%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .shop__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 14px 14px clamp(20px, 3vw, 28px); }
 .shop__head .tix__close { position: relative; top: auto; right: auto; }
-.shop__body { flex: 1; min-height: 240px; overflow-y: auto; -webkit-overflow-scrolling: touch; background: #fff; color: #1c0509; }
+.shop__body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; background: #fff; color: #1c0509; }
 .shop__body .tt-widget-fallback { padding: 28px; }
 .shop__body .tt-widget-fallback a { color: #c8102e; }
 .shop__body iframe { display: block; width: 100% !important; border: 0; }
+@media (max-width: 860px) { .shop { width: calc(100vw - 16px); height: calc(100svh - 16px); } }
+.shop__body > .tt-widget { min-height: 100%; }
 @media (prefers-reduced-motion: no-preference) { .shop[open] { animation: tix-in .4s cubic-bezier(.2,.7,.2,1); } }
 }
 </style>
