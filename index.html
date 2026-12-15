@@ -956,6 +956,8 @@ button { font: inherit; color: inherit; }
 /* Gradient text is painted only inside each box; the title's line-height is tighter than the glyphs, so give the boxes
    room above and below (padding) without moving anything (matching negative margin). Stops Safari clipping the tops. */
 #opening .op-title, #opening .op-word { padding-block: .14em; margin-block: -.14em; }
+/* Same on the sides: the tight letter-spacing makes each word narrower than its last letter (the 7 and the S were cut). */
+#opening .op-word { padding-inline: .12em; margin-inline: -.12em; }
 #opening .op-lower { grid-column: 1 / -1; grid-row: 4; display: grid; grid-template-columns: subgrid; align-items: end; margin-top: 18px; }
 #opening .op-tag { grid-column: 1 / 7; grid-row: 1; max-width: 34ch; font-size: clamp(16px, 1.35vw, 21px); line-height: 1.4; }
 #opening .op-actions { grid-column: 1 / 7; grid-row: 2; margin-top: 22px; display: flex; flex-wrap: wrap; gap: 14px; }
