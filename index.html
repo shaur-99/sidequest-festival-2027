@@ -1181,6 +1181,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   const dialog = document.getElementById('tickets-dialog');
   const drop = new Date(dialog.querySelector('time').dateTime).getTime();
   const url = dialog.dataset.ticketUrl;
+  const presale = dialog.hasAttribute('data-presale');
   const clocks = [...document.querySelectorAll('[data-clock]')].map(el => ({
     days: el.querySelector('[data-part="d"]'),
     nums: Object.fromEntries([...el.querySelectorAll('[data-unit]')].map(n => [n.dataset.unit, n]))
@@ -1206,8 +1207,9 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     }
   };
   tick(); timer = setInterval(tick, 1000);
+  if (presale && url) links.forEach(link => { link.href = url; link.target = '_blank'; link.rel = 'noopener'; });
   links.forEach(link => link.addEventListener('click', event => {
-    if (live && url) return;
+    if ((live || presale) && url) return;
     event.preventDefault();
     tick();
     window.motionKit?.wheel?.stop();
