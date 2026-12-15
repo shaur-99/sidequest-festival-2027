@@ -1109,6 +1109,11 @@ button { font: inherit; color: inherit; }
   #opening .op-count__num[data-unit="s"]::after { content: "s"; }
   #opening .op-count__unit { display: none; }
   #opening .op-tag { max-width: 32ch; font-size: inherit; line-height: inherit; }
+  /* Fit the framed hero inside the screen (the 8px frame was pushing the bottom off-screen), and give the button more room below. */
+  #opening .op-stage { height: calc(100svh - 2 * var(--space-1)); margin-bottom: calc(-100svh + 2 * var(--space-1)); }
+  #opening .op-one { height: calc(100svh - 2 * var(--space-1)); min-height: 540px; padding-bottom: calc(4svh + 18px); }
+  /* Optical alignment: the pill's rounded end makes it look indented, so pull it out to line up with the text above. */
+  #opening .op-cta { margin-left: -4px; }
 }
 }
 @layer sections {
