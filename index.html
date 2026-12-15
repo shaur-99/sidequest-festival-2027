@@ -10,12 +10,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sidequest — K-culture festival, Rotterdam, 12–13 June 2027</title>
-<meta name="description" content="Two days of K-pop stages, dance battles, a beauty lab and Seoul street food on the river. Sidequest festival, Pier Arena Rotterdam, 12–13 June 2027.">
+<title>Sidequest — Hip-hop &amp; R&amp;B night, Potts Point, Sydney, 2 January 2027</title>
+<meta name="description" content="A night of hip-hop and R&amp;B at Mansions, Potts Point, Sydney. Saturday 2 January 2027.">
 <meta name="generator" content="8B Templates">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Sidequest — K-culture festival, Rotterdam, 12–13 June 2027">
-<meta property="og:description" content="Two days of K-pop stages, dance battles, a beauty lab and Seoul street food on the river. Sidequest festival, Pier Arena Rotterdam, 12–13 June 2027.">
+<meta property="og:title" content="Sidequest — Hip-hop &amp; R&amp;B night, Potts Point, Sydney, 2 January 2027">
+<meta property="og:description" content="A night of hip-hop and R&amp;B at Mansions, Potts Point, Sydney. Saturday 2 January 2027.">
 <meta property="og:image" content="https://your-domain.example/preview.png" data-8b-placeholder="og-image">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%23c8102e'%2F%3E%3Ctext%20x%3D'32'%20y%3D'45'%20font-family%3D'Arial%2CHelvetica%2Csans-serif'%20font-size%3D'38'%20font-weight%3D'700'%20text-anchor%3D'middle'%20fill%3D'%23fcfafb'%3EO%3C%2Ftext%3E%3C%2Fsvg%3E" data-8b-placeholder="favicon">
@@ -1578,7 +1578,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <button class="m-iconbtn nav__menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>
   <div class="menu" id="menu" hidden>
     <button class="m-iconbtn menu__close" type="button" aria-label="Close menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <p class="menu__meta m-text-4">12–13 June 2027 · Pier Arena, Rotterdam</p>
+    <p class="menu__meta m-text-4">Sat, 2 January 2027 · Mansions, Potts Point</p>
   </div>
 </header>
 <main id="main">
@@ -1603,7 +1603,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     </div>
     <h1 class="op-title m-text-2" id="opening-title" style="--len:10"><span class="op-word op-word--a">2027</span> <span class="op-word op-word--b">IS</span> <span class="op-word op-word--c">ON</span></h1>
     <div class="op-lower">
-      <p class="op-tag">Feel a Seoul night beat in the middle of Rotterdam.</p>
+      <p class="op-tag">Hip-hop and R&amp;B, all night, in the heart of Potts Point.</p>
       <div class="op-actions">
         <a class="m-btn" href="#tickets"><span class="m-btn__label">Get tickets</span></a>
       </div>
@@ -1637,7 +1637,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     const sec = Math.floor(left / 1000);
     const d = Math.floor(sec / 86400), h = Math.floor(sec / 3600) % 24, m = Math.floor(sec / 60) % 60, s = sec % 60;
     nums.d.textContent = pad(d); nums.h.textContent = pad(h); nums.m.textContent = pad(m); nums.s.textContent = pad(s);
-    inline.textContent = `${d}d ${pad(h)}h ${pad(m)}m ${pad(s)}s`;
+    inline.textContent = `${d ? d + "d " : ""}${pad(h)}h ${pad(m)}m ${pad(s)}s`;
     if (!left) {
       dialog.classList.add('is-live'); title.textContent = 'Tickets are live';
       inlineLabel.textContent = 'Tickets'; inline.textContent = 'On sale now';
