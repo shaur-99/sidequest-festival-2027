@@ -1119,6 +1119,19 @@ button { font: inherit; color: inherit; }
 #opening .op-credit a { text-underline-offset: 2px; }
 @media (max-width: 860px) { #opening .op-credit { right: auto; left: var(--space-2); bottom: 8px; font-size: 10px; } }
 }
+@layer sections {
+/* Ticket shop popup (close-friends page): the Ticket Tailor widget in a dialog styled like the countdown popup. */
+.shop { width: min(760px, calc(100vw - 24px)); max-width: none; max-height: calc(100svh - 24px); margin: auto; padding: 0; border: 1px solid color-mix(in srgb, var(--color-3) 14%, transparent); border-radius: 14px; background: var(--color-4); color: var(--color-3); overflow: hidden; }
+.shop[open] { display: flex; flex-direction: column; }
+.shop::backdrop { background: color-mix(in srgb, var(--color-4) 55%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.shop__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 14px 14px clamp(20px, 3vw, 28px); }
+.shop__head .tix__close { position: static; }
+.shop__body { flex: 1; min-height: 240px; overflow-y: auto; -webkit-overflow-scrolling: touch; background: #fff; color: #1c0509; }
+.shop__body .tt-widget-fallback { padding: 28px; }
+.shop__body .tt-widget-fallback a { color: #c8102e; }
+.shop__body iframe { display: block; width: 100% !important; border: 0; }
+@media (prefers-reduced-motion: no-preference) { .shop[open] { animation: tix-in .4s cubic-bezier(.2,.7,.2,1); } }
+}
 </style>
 <script data-8b-part="motion-gate">
 if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline: view()')) document.documentElement.setAttribute('data-8b-live', '');
@@ -1189,6 +1202,20 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   const buy = dialog.querySelector('.tix__buy');
   const links = document.querySelectorAll('a[href="#tickets"]');
   const pad = n => String(n).padStart(2, '0');
+  const shop = document.getElementById('shop-dialog');
+  const openShop = () => {
+    if (!shop.dataset.loaded) { // put the Ticket Tailor widget in on first open, so it sizes itself in a visible box
+      shop.querySelector('.shop__body').append(document.importNode(shop.querySelector('template').content, true));
+      shop.dataset.loaded = '1';
+    }
+    window.motionKit?.wheel?.stop();
+    shop.showModal();
+  };
+  if (shop) {
+    shop.querySelector('.tix__close').addEventListener('click', () => shop.close());
+    shop.addEventListener('click', event => { if (event.target === shop) shop.close(); });
+    shop.addEventListener('close', () => window.motionKit?.wheel?.start());
+  }
   let timer, live = false;
   const tick = () => {
     const left = Math.max(0, drop - Date.now());
@@ -1209,6 +1236,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   tick(); timer = setInterval(tick, 1000);
   if (presale && url) links.forEach(link => { link.href = url; link.target = '_blank'; link.rel = 'noopener'; });
   links.forEach(link => link.addEventListener('click', event => {
+    if (shop) { event.preventDefault(); openShop(); return; }
     if ((live || presale) && url) return;
     event.preventDefault();
     tick();
