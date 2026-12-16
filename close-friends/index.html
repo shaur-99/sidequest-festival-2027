@@ -1304,13 +1304,15 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       dialog.classList.add('is-live');
       document.getElementById('tix-title').textContent = 'Tickets are live';
       document.getElementById('op-count-label').textContent = 'Tickets are live';
+      document.querySelectorAll('.op-count__clock').forEach(el => { el.style.display = 'none'; }); // no 00h 00m 00s left on screen
+      if (dialog.open && shop) { dialog.close(); openShop(); } // anyone watching the countdown popup goes straight to the shop
       if (url) { buy.href = url; buy.hidden = false; links.forEach(link => { link.href = url; }); }
     }
   };
   tick(); timer = setInterval(tick, 1000);
   if (presale && url) links.forEach(link => { link.href = url; link.target = '_blank'; link.rel = 'noopener'; });
   links.forEach(link => link.addEventListener('click', event => {
-    if (shop) { event.preventDefault(); openShop(); return; }
+    if (shop && (presale || live)) { event.preventDefault(); openShop(); return; }
     if ((live || presale) && url) return;
     event.preventDefault();
     tick();
