@@ -1130,8 +1130,8 @@ button { font: inherit; color: inherit; }
 }
 @layer sections {
 /* Sold out: big text where the countdown was, same type as the timer digits. */
-#opening .op-count__sold { margin: 0; font-family: var(--font-1); font-size: clamp(44px, 6.4vw, 96px); font-weight: 500; line-height: .9; letter-spacing: -.045em; }
-@media (max-width: 860px) { #opening .op-count__sold { font-size: clamp(40px, 12vw, 64px); line-height: .95; letter-spacing: -.04em; } }
+#opening .op-count__sold { margin: 14px 0 0; font-family: var(--font-1); font-size: clamp(44px, 6.4vw, 96px); font-weight: 500; line-height: .9; letter-spacing: -.045em; }
+@media (max-width: 860px) { #opening .op-count__sold { margin-top: 10px; font-size: clamp(40px, 12vw, 64px); line-height: .95; letter-spacing: -.04em; } }
 }
 @layer sections {
 /* Licence credit for the Estrella Early wordmark font (CC BY 4.0). */
@@ -1225,7 +1225,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     </div>
     <!-- SOLD OUT. The countdown and the Get tickets button were removed; both are in git history if tickets come back. -->
     <div class="op-count op-count--sold">
-      <p class="op-count__label" id="op-count-label" hidden>Tickets</p>
+      <p class="op-count__label">Early bird</p>
       <p class="op-count__sold">Sold out</p>
     </div>
     <h1 class="op-title m-text-2" id="opening-title" style="--len:10"><span class="op-word op-word--a">2027</span> <span class="op-word op-word--b">IS</span> <span class="op-word op-word--c">ON</span></h1>
@@ -1301,7 +1301,8 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       live = true; clearInterval(timer);
       dialog.classList.add('is-live');
       document.getElementById('tix-title').textContent = 'Tickets are live';
-      document.getElementById('op-count-label').textContent = 'Tickets are live';
+      const countLabel = document.getElementById('op-count-label'); // gone while sold out
+      if (countLabel) countLabel.textContent = 'Tickets are live';
       document.querySelectorAll('.op-count__clock').forEach(el => { el.style.display = 'none'; }); // no 00h 00m 00s left on screen
       if (dialog.open && shop) { dialog.close(); openShop(); } // anyone watching the countdown popup goes straight to the shop
       if (url) { buy.href = url; buy.hidden = false; links.forEach(link => { link.href = url; }); }
