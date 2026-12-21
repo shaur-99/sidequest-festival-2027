@@ -1129,11 +1129,6 @@ button { font: inherit; color: inherit; }
 }
 }
 @layer sections {
-/* Sold out: big text where the countdown was, same type as the timer digits. */
-#opening .op-count__sold { margin: 14px 0 0; font-family: var(--font-1); font-size: clamp(44px, 6.4vw, 96px); font-weight: 500; line-height: .9; letter-spacing: -.045em; }
-@media (max-width: 860px) { #opening .op-count__sold { margin-top: 10px; font-size: clamp(40px, 12vw, 64px); line-height: .95; letter-spacing: -.04em; } }
-}
-@layer sections {
 /* Licence credit for the Estrella Early wordmark font (CC BY 4.0). */
 #opening .op-credit { position: absolute; right: var(--space-2); bottom: 12px; font-family: var(--font-1); font-size: 10px; line-height: 1.3; opacity: .3; }
 #opening .op-credit a { text-decoration-thickness: from-font; text-underline-offset: 2px; }
@@ -1223,14 +1218,21 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <div><dt class="m-text-4">Venue</dt><dd>Mansions, Potts Point</dd></div>
       </dl>
     </div>
-    <!-- SOLD OUT. The countdown and the Get tickets button were removed; both are in git history if tickets come back. -->
-    <div class="op-count op-count--sold">
-      <p class="op-count__label">Early bird</p>
-      <p class="op-count__sold">Sold out</p>
+    <div class="op-count">
+      <p class="op-count__label" id="op-count-label">Tickets drop in</p>
+      <div class="op-count__clock" role="timer" aria-labelledby="op-count-label" data-clock>
+        <div data-part="d"><span class="op-count__num" data-unit="d">00</span><span class="m-text-4 op-count__unit">Days</span></div>
+        <div><span class="op-count__num" data-unit="h">00</span><span class="m-text-4 op-count__unit">Hours</span></div>
+        <div><span class="op-count__num" data-unit="m">00</span><span class="m-text-4 op-count__unit">Minutes</span></div>
+        <div><span class="op-count__num" data-unit="s">00</span><span class="m-text-4 op-count__unit">Seconds</span></div>
+      </div>
     </div>
     <h1 class="op-title m-text-2" id="opening-title" style="--len:10"><span class="op-word op-word--a">2027</span> <span class="op-word op-word--b">IS</span> <span class="op-word op-word--c">ON</span></h1>
     <div class="op-lower">
       <p class="op-tag">Hip-hop and R&amp;B, all night, in the heart of Potts Point.</p>
+      <div class="op-actions">
+        <a class="m-btn op-cta" href="#tickets"><span class="m-btn__label">Get tickets</span><span class="op-cta__arrow" aria-hidden="true">→</span></a>
+      </div>
     </div>
     <p class="op-credit"><span>Icons made from <a href="https://www.onlinewebfonts.com/icon">svg icons</a> is licensed by CC BY 4.0</span></p>
   </div>
@@ -1247,7 +1249,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <div><span class="tix__num" data-unit="s">00</span><span class="m-text-4 tix__unit">Seconds</span></div>
   </div>
   <a class="m-btn tix__buy" href="#" hidden><span class="m-btn__label">Buy tickets</span></a>
-  <p class="m-text-4 tix__when"><time datetime="2026-12-16T17:00:00+11:00">Wednesday 16 December · 5 PM Sydney time</time></p>
+  <p class="m-text-4 tix__when"><time datetime="2026-12-22T12:00:00+11:00">Tuesday 22 December · 12 PM Sydney time</time></p>
 </dialog>
 <!-- Ticket shop popup: from the drop time, every Get tickets button opens this instead of the countdown. -->
 <dialog class="shop" id="shop-dialog" aria-labelledby="shop-title">
@@ -1301,8 +1303,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       live = true; clearInterval(timer);
       dialog.classList.add('is-live');
       document.getElementById('tix-title').textContent = 'Tickets are live';
-      const countLabel = document.getElementById('op-count-label'); // gone while sold out
-      if (countLabel) countLabel.textContent = 'Tickets are live';
+      document.getElementById('op-count-label').textContent = 'Tickets are live';
       document.querySelectorAll('.op-count__clock').forEach(el => { el.style.display = 'none'; }); // no 00h 00m 00s left on screen
       if (dialog.open && shop) { dialog.close(); openShop(); } // anyone watching the countdown popup goes straight to the shop
       if (url) { buy.href = url; buy.hidden = false; links.forEach(link => { link.href = url; }); }
