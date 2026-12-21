@@ -1223,14 +1223,14 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       </dl>
     </div>
     <div class="op-count">
-      <p class="op-count__label" id="op-count-label">Tickets drop in</p>
-      <div class="op-count__clock" role="timer" aria-labelledby="op-count-label" data-clock>
+      <p class="op-count__label" id="op-count-label" hidden>Tickets drop in</p>
+      <div class="op-count__clock" role="timer" aria-labelledby="op-count-label" data-clock style="display:none">
         <div data-part="d"><span class="op-count__num" data-unit="d">00</span><span class="m-text-4 op-count__unit">Days</span></div>
         <div><span class="op-count__num" data-unit="h">00</span><span class="m-text-4 op-count__unit">Hours</span></div>
         <div><span class="op-count__num" data-unit="m">00</span><span class="m-text-4 op-count__unit">Minutes</span></div>
         <div><span class="op-count__num" data-unit="s">00</span><span class="m-text-4 op-count__unit">Seconds</span></div>
       </div>
-      <p class="op-count__live" hidden>INSIDER ACCESS OPEN NOW</p>
+      <p class="op-count__live">INSIDER ACCESS OPEN NOW</p>
     </div>
     <h1 class="op-title m-text-2" id="opening-title" style="--len:10"><span class="op-word op-word--a">2027</span> <span class="op-word op-word--b">IS</span> <span class="op-word op-word--c">ON</span></h1>
     <div class="op-lower">
@@ -1243,8 +1243,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </div>
 </section>
 </main>
-<!-- CLOSE FRIENDS PAGE. Same countdown as the main site. Before the drop, Get tickets opens this countdown;
-     from the drop, every Get tickets button links to the Ticket Tailor event with the CLS-FRNS access code,
+<!-- CLOSE FRIENDS PAGE. Insider access is open: no countdown here; every Get tickets button links to the Ticket Tailor event with the CLS-FRNS access code,
      which unlocks the close friends ticket. This page is not linked from the main site and asks search engines not to index it. -->
 <dialog class="tix" id="tickets-dialog" aria-labelledby="tix-title" data-ticket-url="https://buytickets.at/sidequest1/2542022?a=CLS-FRNS">
   <button class="m-iconbtn tix__close" type="button" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -1256,7 +1255,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <div><span class="tix__num" data-unit="s">00</span><span class="m-text-4 tix__unit">Seconds</span></div>
   </div>
   <a class="m-btn tix__buy" href="#" hidden><span class="m-btn__label">Buy tickets</span></a>
-  <p class="m-text-4 tix__when"><time datetime="2026-12-22T12:00:00+11:00">Tuesday 22 December · 12 PM Sydney time</time></p>
+  <p class="m-text-4 tix__when"><time datetime="2026-12-22T09:00:00+11:00">Tuesday 22 December · 9 AM Sydney time</time></p>
 </dialog>
 <script data-8b-part="section-script:tickets">
 (() => {
