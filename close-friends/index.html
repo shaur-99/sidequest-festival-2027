@@ -1219,7 +1219,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       </dl>
     </div>
     <div class="op-count">
-      <p class="op-count__label" id="op-count-label">Early access closes in</p>
+      <p class="op-count__label" id="op-count-label">Tickets drop in</p>
       <div class="op-count__clock" role="timer" aria-labelledby="op-count-label" data-clock>
         <div data-part="d"><span class="op-count__num" data-unit="d">00</span><span class="m-text-4 op-count__unit">Days</span></div>
         <div><span class="op-count__num" data-unit="h">00</span><span class="m-text-4 op-count__unit">Hours</span></div>
@@ -1238,11 +1238,12 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </div>
 </section>
 </main>
-<!-- CLOSE FRIENDS PAGE. Get tickets opens the Ticket Tailor shop popup (#shop-dialog, above) instead of this countdown.
-     This page is not linked from the main site and asks search engines not to index it. -->
-<dialog class="tix" id="tickets-dialog" aria-labelledby="tix-title" data-presale data-ticket-url="">
+<!-- CLOSE FRIENDS PAGE. Same countdown as the main site. Before the drop, Get tickets opens this countdown;
+     from the drop, every Get tickets button links to the Ticket Tailor event with the CLS-FRNS access code,
+     which unlocks the close friends ticket. This page is not linked from the main site and asks search engines not to index it. -->
+<dialog class="tix" id="tickets-dialog" aria-labelledby="tix-title" data-ticket-url="https://buytickets.at/sidequest1/2542022?a=CLS-FRNS">
   <button class="m-iconbtn tix__close" type="button" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <p class="m-text-4 tix__eyebrow" id="tix-title">Early access closes in</p>
+  <p class="m-text-4 tix__eyebrow" id="tix-title">Tickets drop in</p>
   <div class="tix__clock" role="timer" data-clock>
     <div data-part="d"><span class="tix__num" data-unit="d">00</span><span class="m-text-4 tix__unit">Days</span></div>
     <div><span class="tix__num" data-unit="h">00</span><span class="m-text-4 tix__unit">Hours</span></div>
@@ -1250,18 +1251,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <div><span class="tix__num" data-unit="s">00</span><span class="m-text-4 tix__unit">Seconds</span></div>
   </div>
   <a class="m-btn tix__buy" href="#" hidden><span class="m-btn__label">Buy tickets</span></a>
-  <p class="m-text-4 tix__when"><time datetime="2026-12-16T17:00:00+11:00">Wednesday 16 December · 5 PM Sydney time</time></p>
-</dialog>
-<dialog class="shop" id="shop-dialog" aria-labelledby="shop-title">
-  <div class="shop__head">
-    <p class="m-text-4" id="shop-title">Close friends tickets</p>
-    <button class="m-iconbtn tix__close" type="button" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  </div>
-  <div class="shop__body"></div>
-  <template>
-<!-- Ticket Tailor Widget. Paste this into your website where you want the widget to appear. Do not change the code or the widget may not work properly. -->
-<div class="tt-widget"><div class="tt-widget-fallback"><p><a href="https://www.tickettailor.com/all-tickets/sidequest1/?ref=website_widget&show_search_filter=true&show_date_filter=true&show_sort=true" target="_blank">Click here to buy tickets</a><br /><small><a href="https://www.tickettailor.com?rf=wdg_359564" class="tt-widget-powered">Sell tickets online with Ticket Tailor</a></small></p></div><script src="https://cdn.tickettailor.com/js/widgets/min/widget.js" data-url="https://www.tickettailor.com/all-tickets/sidequest1/?ref=website_widget&show_search_filter=true&show_date_filter=true&show_sort=true" data-type="inline" data-inline-minimal="true" data-inline-show-logo="false" data-inline-bg-fill="true" data-inline-inherit-ref-from-url-param="" data-inline-ref="website_widget"></script></div><!-- End of Ticket Tailor Widget -->
-  </template>
+  <p class="m-text-4 tix__when"><time datetime="2026-12-22T12:00:00+11:00">Tuesday 22 December · 12 PM Sydney time</time></p>
 </dialog>
 <script data-8b-part="section-script:tickets">
 (() => {
