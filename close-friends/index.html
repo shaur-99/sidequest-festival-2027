@@ -958,7 +958,7 @@ button { font: inherit; color: inherit; }
 #opening .op-count__num { display: block; font-family: var(--font-1); font-size: clamp(44px, 6.4vw, 96px); font-weight: 500; line-height: .9; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
 #opening .op-count__unit { display: block; margin-top: 10px; opacity: .72; }
 /* Close friends page: after the drop the clock gives way to this line. */
-#opening .op-count__live { margin-top: 14px; font-family: var(--font-1); font-size: clamp(36px, 5.2vw, 80px); font-weight: 500; line-height: .95; letter-spacing: -.04em; }
+#opening .op-count__live { margin-top: 14px; text-wrap: balance; font-family: var(--font-1); font-size: clamp(36px, 5.2vw, 80px); font-weight: 500; line-height: .95; letter-spacing: -.04em; }
 #opening .op-count__live[hidden], #opening .op-count__label[hidden] { display: none; }
 @media (max-width: 860px) { #opening .op-count__live { margin-top: 10px; font-size: clamp(30px, 9vw, 52px); } }
 #opening .op-title { grid-column: 1 / -1; grid-row: 3; font-size: min(17vw, calc((100vw - 2 * var(--space-1) - 2 * var(--space-2)) / (var(--len) * .52))); margin-left: -.04em; white-space: nowrap;
@@ -1235,7 +1235,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <div><span class="op-count__num" data-unit="m">00</span><span class="m-text-4 op-count__unit">Minutes</span></div>
         <div><span class="op-count__num" data-unit="s">00</span><span class="m-text-4 op-count__unit">Seconds</span></div>
       </div>
-      <p class="op-count__live">INSIDER ACCESS OPEN NOW</p>
+      <p class="op-count__live">MATES' RATES NOW LIVE</p>
     </div>
     <h1 class="op-title m-text-2" id="opening-title" style="--len:10"><span class="op-word op-word--a">2027</span> <span class="op-word op-word--b">IS</span> <span class="op-word op-word--c">ON</span></h1>
     <div class="op-lower">
@@ -1313,7 +1313,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     if (!left && !live) {
       live = true; clearInterval(timer);
       dialog.classList.add('is-live');
-      document.getElementById('tix-title').textContent = 'INSIDER ACCESS OPEN NOW';
+      document.getElementById('tix-title').textContent = "MATES' RATES NOW LIVE";
       document.getElementById('op-count-label').hidden = true;
       document.querySelectorAll('.op-count__clock').forEach(el => { el.style.display = 'none'; }); // no 00h 00m 00s left on screen
       document.querySelector('.op-count__live').hidden = false;
