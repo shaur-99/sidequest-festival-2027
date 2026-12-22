@@ -1129,6 +1129,11 @@ button { font: inherit; color: inherit; }
 }
 }
 @layer sections {
+/* Sold out: big text where the countdown was, same type as the timer digits. */
+#opening .op-count__sold { margin: 0; font-family: var(--font-1); font-size: clamp(44px, 6.4vw, 96px); font-weight: 500; line-height: .9; letter-spacing: -.045em; }
+@media (max-width: 860px) { #opening .op-count__sold { font-size: clamp(40px, 12vw, 64px); line-height: .95; letter-spacing: -.04em; } }
+}
+@layer sections {
 /* Licence credit for the Estrella Early wordmark font (CC BY 4.0). */
 #opening .op-credit { position: absolute; right: var(--space-2); bottom: 12px; font-family: var(--font-1); font-size: 10px; line-height: 1.3; opacity: .3; }
 #opening .op-credit a { text-decoration-thickness: from-font; text-underline-offset: 2px; }
@@ -1218,14 +1223,10 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <div><dt class="m-text-4">Venue</dt><dd>Mansions, Potts Point</dd></div>
       </dl>
     </div>
-    <div class="op-count">
-      <p class="op-count__label" id="op-count-label">Tickets drop in</p>
-      <div class="op-count__clock" role="timer" aria-labelledby="op-count-label" data-clock>
-        <div data-part="d"><span class="op-count__num" data-unit="d">00</span><span class="m-text-4 op-count__unit">Days</span></div>
-        <div><span class="op-count__num" data-unit="h">00</span><span class="m-text-4 op-count__unit">Hours</span></div>
-        <div><span class="op-count__num" data-unit="m">00</span><span class="m-text-4 op-count__unit">Minutes</span></div>
-        <div><span class="op-count__num" data-unit="s">00</span><span class="m-text-4 op-count__unit">Seconds</span></div>
-      </div>
+    <!-- SOLD OUT. The countdown was replaced; it is in git history if another release goes up. Get tickets still opens the Ticket Tailor popup. -->
+    <div class="op-count op-count--sold">
+      <p class="op-count__label" id="op-count-label" hidden>Tickets</p>
+      <p class="op-count__sold">Sold out</p>
     </div>
     <h1 class="op-title m-text-2" id="opening-title" style="--len:10"><span class="op-word op-word--a">2027</span> <span class="op-word op-word--b">IS</span> <span class="op-word op-word--c">ON</span></h1>
     <div class="op-lower">
@@ -1239,7 +1240,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 </section>
 </main>
 <!-- Before the drop time below, Get tickets opens this countdown. From the drop, it opens #shop-dialog (Ticket Tailor) instead. -->
-<dialog class="tix" id="tickets-dialog" aria-labelledby="tix-title" data-ticket-url="">
+<dialog class="tix" id="tickets-dialog" aria-labelledby="tix-title" data-ticket-url="" data-presale>
   <button class="m-iconbtn tix__close" type="button" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <p class="m-text-4 tix__eyebrow" id="tix-title">Tickets drop in</p>
   <div class="tix__clock" role="timer" data-clock>
