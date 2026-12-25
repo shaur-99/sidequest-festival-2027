@@ -1,0 +1,13 @@
+# The site is plain HTML at the repo root. netlify/functions holds the song request backend.
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# The DJ page and the build sources aren't for guests or search engines.
+[[headers]]
+  for = "/song-request/dj/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

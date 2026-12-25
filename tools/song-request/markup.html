@@ -1,0 +1,55 @@
+    <div class="op-lower">
+      <p class="op-tag">One song per ticket. Enter the email your ticket is under.</p>
+      <div class="sra" aria-live="polite">
+        <!-- Step 1: find the tickets for an email -->
+        <form class="sra__step sra__find" data-step="email" novalidate>
+          <label class="visually-hidden" for="sra-email">Email your ticket is under</label>
+          <div class="sra__row">
+            <input class="sra__input" id="sra-email" name="email" type="email" required autocomplete="email" inputmode="email" enterkeyhint="go" placeholder="Email your ticket is under">
+            <button class="m-btn sra__go" type="submit"><span class="m-btn__label">Find my tickets</span></button>
+          </div>
+          <p class="sra__msg" role="alert" hidden></p>
+          <p class="sra__hint">The email on your Ticket Tailor confirmation, or the one your ticket was sent to.</p>
+        </form>
+
+        <!-- Step 2: the tickets on that email -->
+        <div class="sra__step" data-step="tickets" hidden>
+          <p class="sra__kicker"><span data-out="email"></span> · <button class="sra__link" type="button" data-action="restart">Change email</button></p>
+          <h2 class="sra__h" data-out="count" tabindex="-1">Your tickets</h2>
+          <p class="sra__sub">Each ticket gets one song. Once a song is locked in, it can't be changed.</p>
+          <p class="sra__msg" data-out="closed" hidden>Requests are closed for this event.</p>
+          <ul class="sra__tickets" data-out="tickets"></ul>
+        </div>
+
+        <!-- Step 3: pick a song for one ticket -->
+        <div class="sra__step" data-step="pick" hidden>
+          <p class="sra__kicker"><button class="sra__link" type="button" data-action="tickets">Back to tickets</button> · <span data-out="ticket"></span></p>
+          <h2 class="sra__h" tabindex="-1">Pick one song</h2>
+          <label class="visually-hidden" for="sra-q">Search for a song or artist</label>
+          <div class="sra__search">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+            <input class="sra__input" id="sra-q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Search a song or artist">
+          </div>
+          <p class="sra__status" data-out="status"></p>
+          <ul class="sra__results" data-out="results" aria-label="Songs"></ul>
+          <div class="sra__bar">
+            <button class="m-btn sra__lock" type="button" data-action="lock" disabled><span class="m-btn__label" data-out="lock">Pick a song first</span></button>
+            <p class="sra__note">You can't change it after it's locked in.</p>
+            <p class="sra__msg" data-out="lockmsg" role="alert" hidden></p>
+          </div>
+        </div>
+
+        <!-- Step 4: locked in -->
+        <div class="sra__step" data-step="done" hidden>
+          <span class="sra__tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <h2 class="sra__h sra__h--big" tabindex="-1">Locked in</h2>
+          <p class="sra__sub" data-out="donetext"></p>
+          <div class="sra__song" data-out="donesong"></div>
+          <p class="sra__kicker" data-out="progress"></p>
+          <div class="sra__actions">
+            <button class="m-btn" type="button" data-action="next" hidden><span class="m-btn__label" data-out="nextlabel">Pick for the next ticket</span></button>
+            <button class="m-btn-2" type="button" data-action="tickets"><span class="m-btn__label">Back to my tickets</span></button>
+          </div>
+        </div>
+      </div>
+    </div>

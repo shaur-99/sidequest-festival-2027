@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Song requests — DJ page — Sidequest</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asta+Sans:wght@400;500;600&display=swap">
+<style>
+@font-face { font-family: "Estrella Early"; src: url("../../fonts/estrella-early.woff2") format("woff2"); font-display: swap; }
+:root { --red: #960201; --ink: #1c0509; --paper: #fcfafb; --line: rgba(252,250,251,.12); }
+* { box-sizing: border-box; }
+html { background: var(--ink); color: var(--paper); font-family: "Asta Sans", system-ui, sans-serif; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+button { font: inherit; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 32px clamp(16px, 4vw, 56px) 56px; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+.brand { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+.brand b { font-family: "Estrella Early", "Asta Sans", sans-serif; font-weight: 400; font-size: 34px; line-height: 1; }
+.brand span { font-size: 15px; opacity: .8; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--paper); background: transparent; color: var(--paper); font-weight: 500; font-size: 15px; cursor: pointer; }
+.btn--solid { border-color: var(--paper); background: var(--paper); color: var(--red); }
+.btn:disabled { opacity: .5; cursor: default; }
+.login { max-width: 420px; margin: 18vh auto 0; display: flex; flex-direction: column; gap: 14px; }
+.login h1 { margin: 0; font-size: 40px; font-weight: 500; letter-spacing: -.03em; }
+.login input { height: 52px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(252,250,251,.34); background: rgba(252,250,251,.06); color: var(--paper); font: 500 16px "Asta Sans", sans-serif; }
+.msg { margin: 0; padding: 12px 16px; border-radius: 14px; background: var(--paper); color: var(--ink); font-size: 14px; }
+.stats { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.stat { padding: 20px 22px; border-radius: 18px; background: rgba(252,250,251,.06); border: 1px solid var(--line); }
+.stat small { display: block; font-size: 13px; font-weight: 500; opacity: .78; }
+.stat strong { display: block; margin-top: 8px; font-size: 44px; font-weight: 500; letter-spacing: -.03em; line-height: 1; }
+.stat span { display: block; margin-top: 6px; font-size: 13px; opacity: .75; }
+.tabs { margin-top: 28px; display: flex; gap: 8px; }
+.tab { height: 40px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(252,250,251,.3); background: transparent; color: var(--paper); font-weight: 500; font-size: 14px; cursor: pointer; }
+.tab[aria-selected="true"] { border-color: var(--paper); background: var(--paper); color: var(--ink); }
+.box { margin-top: 16px; overflow-x: auto; border-radius: 18px; border: 1px solid var(--line); background: rgba(252,250,251,.04); }
+table { width: 100%; min-width: 680px; border-collapse: separate; border-spacing: 0; font-size: 15px; }
+th, td { padding: 12px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+thead th { font-size: 13px; font-weight: 500; opacity: .75; }
+tbody tr:last-child > * { border-bottom: 0; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.song { display: flex; align-items: center; gap: 12px; font-weight: 500; }
+.song img { width: 40px; height: 40px; border-radius: 6px; object-fit: cover; background: rgba(252,250,251,.1); flex: none; }
+.muted { opacity: .75; }
+.empty { padding: 28px 16px; text-align: center; opacity: .75; }
+.foot { margin-top: 14px; font-size: 13px; opacity: .72; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <form class="login" id="login">
+    <b style="font-family: 'Estrella Early', sans-serif; font-weight: 400; font-size: 40px">Sidequest</b>
+    <h1>Song requests</h1>
+    <label for="pw" style="font-size: 13px; font-weight: 500">DJ password</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <button class="btn btn--solid" type="submit">Open requests</button>
+    <p class="msg" id="login-msg" role="alert" hidden></p>
+  </form>
+
+  <section id="board" hidden>
+    <div class="top">
+      <div class="brand"><b>Sidequest</b><span>Song requests · Sat 9 Jan · Mansions</span></div>
+      <div class="btns">
+        <button class="btn" type="button" id="refresh">Refresh</button>
+        <button class="btn" type="button" id="csv">Export CSV</button>
+        <button class="btn btn--solid" type="button" id="toggle">Close requests</button>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><small>Requests</small><strong id="s-total">0</strong><span>one per ticket</span></div>
+      <div class="stat"><small>Different songs</small><strong id="s-songs">0</strong><span>repeats are grouped</span></div>
+      <div class="stat"><small>New requests</small><strong id="s-state">Open</strong><span id="s-state-note">guests can still add songs</span></div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Sort requests">
+      <button class="tab" type="button" role="tab" aria-selected="true" data-view="top">Most requested</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-view="new">Newest</button>
+    </div>
+    <div class="box"><table>
+      <thead id="head"></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <p class="foot">Songs are grouped by their Apple Music ID. Updates every minute while this page is open.</p>
+  </section>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  let pw = '', data = null, view = 'top', timer;
+  try { pw = sessionStorage.getItem('sq-dj') || ''; } catch {}
+  const ago = iso => {
+    const s = Math.max(0, (Date.now() - Date.parse(iso)) / 1000);
+    if (s < 90) return 'just now';
+    if (s < 3600) return `${Math.round(s / 60)} min ago`;
+    if (s < 86400) return `${Math.round(s / 3600)} hr ago`;
+    return new Date(iso).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' });
+  };
+  const cell = (tag, text, cls) => { const n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; };
+  const songCell = s => {
+    const th = cell('th'); th.scope = 'row';
+    const d = cell('span', null, 'song'); const img = document.createElement('img'); img.alt = ''; img.loading = 'lazy';
+    if (s.artwork) img.src = s.artwork; d.append(img, cell('span', s.title)); th.append(d); return th;
+  };
+  const api = (method, body) => fetch('/api/song-request/admin', { method, headers: { 'x-dj-password': pw, 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+
+  const render = () => {
+    $('s-total').textContent = data.total;
+    $('s-songs').textContent = data.songs.length;
+    $('s-state').textContent = data.closed ? 'Closed' : 'Open';
+    $('s-state-note').textContent = data.closed ? 'guests can no longer add songs' : 'guests can still add songs';
+    $('toggle').textContent = data.closed ? 'Reopen requests' : 'Close requests';
+    const head = $('head'), rows = $('rows'); head.replaceChildren(); rows.replaceChildren();
+    const hr = cell('tr');
+    const cols = view === 'top' ? [['#', 'num', '6%'], ['Song', '', '42%'], ['Artist', '', '26%'], ['Requests', 'num', '12%'], ['Last request', 'num', '14%']]
+                                : [['When', '', '14%'], ['Song', '', '44%'], ['Artist', '', '26%'], ['Ticket', '', '16%']];
+    for (const [t, c, w] of cols) { const th = cell('th', t, c); th.scope = 'col'; th.style.width = w; hr.append(th); }
+    head.append(hr);
+    const list = view === 'top' ? data.songs : data.requests;
+    if (!list.length) { const tr = cell('tr'); const td = cell('td', 'No requests yet.', 'empty'); td.colSpan = cols.length; tr.append(td); rows.append(tr); return; }
+    list.forEach((r, i) => {
+      const tr = cell('tr');
+      if (view === 'top') tr.append(cell('td', i + 1, 'num muted'), songCell(r), cell('td', r.artist, 'muted'), cell('td', r.count, 'num'), cell('td', ago(r.last), 'num muted'));
+      else tr.append(cell('td', ago(r.at), 'muted'), songCell(r.song), cell('td', r.song.artist, 'muted'), cell('td', r.name || 'Guest', 'muted'));
+      rows.append(tr);
+    });
+  };
+
+  const load = async () => {
+    const res = await api('GET');
+    if (res.status === 401 || res.status === 503) {
+      try { sessionStorage.removeItem('sq-dj'); } catch {}
+      $('board').hidden = true; $('login').hidden = false;
+      const m = $('login-msg'); m.hidden = false;
+      m.textContent = res.status === 503 ? 'The DJ password isn\'t set up on Netlify yet.' : 'That password isn\'t right.';
+      return;
+    }
+    if (!res.ok) return;
+    data = await res.json();
+    $('login').hidden = true; $('board').hidden = false; render();
+    clearTimeout(timer); timer = setTimeout(load, 60000);
+  };
+
+  $('login').addEventListener('submit', e => { e.preventDefault(); pw = $('pw').value; try { sessionStorage.setItem('sq-dj', pw); } catch {} load(); });
+  $('refresh').addEventListener('click', load);
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+    view = t.dataset.view; document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', String(x === t))); render();
+  }));
+  $('toggle').addEventListener('click', async () => {
+    const closing = !data.closed;
+    if (closing && !confirm('Stop new song requests? Songs already in stay. You can reopen it later.')) return;
+    $('toggle').disabled = true;
+    await api('POST', { action: closing ? 'close' : 'open' });
+    $('toggle').disabled = false; load();
+  });
+  $('csv').addEventListener('click', () => {
+    const q = v => `"${String(v).replace(/"/g, '""')}"`;
+    const lines = [['Rank', 'Song', 'Artist', 'Requests', 'Apple Music ID'].map(q).join(',')]
+      .concat(data.songs.map((s, i) => [i + 1, s.title, s.artist, s.count, s.id].map(q).join(',')));
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
+    a.download = 'sidequest-song-requests.csv'; a.click(); URL.revokeObjectURL(a.href);
+  });
+  if (pw) load();
+})();
+</script>
+</body>
+</html>

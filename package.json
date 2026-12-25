@@ -1,0 +1,9 @@
+{
+  "name": "sidequest-site",
+  "private": true,
+  "type": "module",
+  "description": "Sidequest event site. Static pages plus the song request Netlify Functions in netlify/functions.",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.15"
+  }
+}
