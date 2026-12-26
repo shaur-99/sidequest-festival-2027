@@ -203,10 +203,27 @@ async function routeAdmin(req) {
   });
 }
 
+// Health check for setup: says which part works, never any secret or guest data.
+async function routeStatus() {
+  const out = { function: 'ok', ticket_tailor_key_set: Boolean(process.env.TT_API_KEY), dj_password_set: Boolean(process.env.DJ_PASSWORD), event_id: eventId() };
+  try { const s = store(); await s.setJSON('settings/ping', { at: new Date().toISOString() }); await s.get('settings/ping', { type: 'json' }); out.storage = 'ok'; }
+  catch (e) { out.storage = `error: ${e.name}: ${String(e.message).slice(0, 200)}`; }
+  for (const path of ['orders', 'issued_tickets']) {
+    if (!out.ticket_tailor_key_set) { out[path] = 'skipped (no key)'; continue; }
+    try {
+      const res = await fetch(`${TT}/${path}?limit=1`, { headers: { Accept: 'application/json', Authorization: `Basic ${Buffer.from(`${process.env.TT_API_KEY}:`).toString('base64')}` } });
+      const text = await res.text();
+      out[path] = res.ok ? `ok (${res.status})` : `error ${res.status}: ${text.slice(0, 200)}`;
+    } catch (e) { out[path] = `error: ${String(e.message).slice(0, 200)}`; }
+  }
+  return json(200, out);
+}
+
 export default async (req) => {
   const url = new URL(req.url);
   const route = url.pathname.replace(/^\/api\/song-request\/?/, '').replace(/\/$/, '');
   try {
+    if (route === 'status' && req.method === 'GET') return await routeStatus();
     if (route === 'tickets' && req.method === 'POST') return await routeTickets(req);
     if (route === 'save' && req.method === 'POST') return await routeSave(req);
     if (route === 'search' && req.method === 'GET') return await routeSearch(url);

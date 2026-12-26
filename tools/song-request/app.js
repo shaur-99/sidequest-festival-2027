@@ -45,7 +45,7 @@
     try {
       const { status, data } = await api('tickets', { email });
       if (status === 400) say(findMsg, "That doesn't look like an email address.");
-      else if (status !== 200) say(findMsg, ({ not_set_up: "Song requests aren't switched on yet. Check back soon.", bad_key: "Song requests can't reach Ticket Tailor right now. We're on it." })[data.error] || "Song requests aren't working right now. Try again in a minute.");
+      else if (status !== 200) say(findMsg, ({ not_set_up: "Song requests aren't switched on yet. Check back soon.", bad_key: "Song requests can't reach Ticket Tailor right now. We're on it." })[data.error] || `Song requests aren't working right now. Try again in a minute. (${data.error || 'error'} ${status})`);
       else if (!data.tickets.length) say(findMsg, "We couldn't find a ticket under that email. Try the one on your Ticket Tailor confirmation.");
       else {
         Object.assign(state, { email, tickets: data.tickets, closed: data.closed });
