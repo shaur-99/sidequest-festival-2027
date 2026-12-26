@@ -51,7 +51,8 @@ async function tt(path, params) {
   });
   if (!res.ok) {
     console.error(`Ticket Tailor ${path} failed (${res.status}):`, await res.text().catch(() => ''));
-    throw Object.assign(new Error('Ticket Tailor lookup failed'), { status: 502 });
+    const bad = res.status === 401 || res.status === 403;
+    throw Object.assign(new Error(`Ticket Tailor ${path} returned ${res.status}`), { status: bad ? 503 : 502, code: bad ? 'bad_key' : 'tt_error' });
   }
   const body = await res.json();
   return Array.isArray(body?.data) ? body.data : [];
@@ -70,14 +71,20 @@ export async function ticketsForEmail(rawEmail) {
     if (!found.has(t.id)) found.set(t.id, { id: t.id, name: firstName(t) });
   };
 
-  const [orders, issued] = await Promise.all([
-    tt('orders', { email, limit: '100' }),
-    tt('issued_tickets', { event_series_id: `es_${id}`, email, limit: '100' }),
-  ]);
-  if (orders.length > MAX_ROWS_FOR_ONE_EMAIL || issued.length > MAX_ROWS_FOR_ONE_EMAIL) {
-    console.error(`Lookup returned ${orders.length} orders and ${issued.length} tickets for one email; refusing it.`);
-    throw Object.assign(new Error('Ticket lookup looked wrong'), { status: 502 });
-  }
+  // The event is filtered here rather than in the query, so it works whether SQ_EVENT_ID is a series or an event id.
+  const results = await Promise.allSettled([tt('orders', { email, limit: '100' }), tt('issued_tickets', { email, limit: '100' })]);
+  const failed = results.filter(r => r.status === 'rejected');
+  if (failed.length === results.length) throw failed[0].reason;
+  failed.forEach(r => console.error('One Ticket Tailor lookup failed; using the other:', r.reason?.message));
+  // If Ticket Tailor ignored the email filter, keep only rows that visibly carry this email; masked rows can't be trusted then.
+  const own = row => !masked(row) && row.trim().toLowerCase() === email;
+  const trim = (rows, emailOf, label) => {
+    if (rows.length <= MAX_ROWS_FOR_ONE_EMAIL) return rows;
+    console.error(`${label} lookup returned ${rows.length} rows for one email; keeping only exact email matches.`);
+    return rows.filter(r => own(emailOf(r)));
+  };
+  const orders = trim(results[0].value ?? [], o => o.buyer_details?.email ?? o.email, 'Orders');
+  const issued = trim(results[1].value ?? [], t => t.email, 'Issued tickets');
 
   for (const order of orders) {
     if (order.status && order.status !== 'completed') continue;
@@ -207,7 +214,7 @@ export default async (req) => {
     return json(404, { error: 'not_found' });
   } catch (error) {
     console.error(error);
-    return json(error.status || 500, { error: error.status === 503 ? 'not_set_up' : 'server_error' });
+    return json(error.status || 500, { error: error.code || (error.status === 503 ? 'not_set_up' : 'server_error') });
   }
 };
 
