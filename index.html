@@ -1229,7 +1229,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <div><dt class="m-text-4">Venue</dt><dd>Mansions, Potts Point</dd></div>
       </dl>
     </div>
-    <!-- SOLD OUT. The countdown was replaced; it is in git history if another release goes up. Get tickets opens the Sold out popup (#soldout-dialog). -->
+    <!-- SOLD OUT. The countdown was replaced; it is in git history if another release goes up. Get tickets opens the Ticket Tailor shop popup. To show a Sold out popup instead, restore #soldout-dialog from git history (commit 71a3d15). -->
     <div class="op-count op-count--sold">
       <p class="op-count__label" id="op-count-label" hidden>Tickets</p>
       <p class="op-count__sold">Sold out</p>
@@ -1258,14 +1258,6 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </div>
   <a class="m-btn tix__buy" href="#" hidden><span class="m-btn__label">Buy tickets</span></a>
   <p class="m-text-4 tix__when"><time datetime="2026-12-22T12:00:00+11:00">Tuesday 22 December · 12 PM Sydney time</time></p>
-</dialog>
-<!-- SOLD OUT popup: every Get tickets button opens this while the sold-out line is up. Remove this dialog to go back to the Ticket Tailor shop below. -->
-<dialog class="tix sold" id="soldout-dialog" aria-labelledby="sold-title">
-  <button class="m-iconbtn tix__close" type="button" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <p class="m-text-4 tix__eyebrow">Sat 9 Jan · Mansions, Potts Point</p>
-  <p class="sold__title" id="sold-title">Sold out</p>
-  <p class="sold__text">Every ticket for this one is gone. The next drop is coming soon, so keep an eye out.</p>
-  <button class="m-btn sold__ok" type="button"><span class="m-btn__label">Got it</span></button>
 </dialog>
 <!-- Ticket shop popup: from the drop time, every Get tickets button opens this instead of the countdown. -->
 <dialog class="shop" id="shop-dialog" aria-labelledby="shop-title">
