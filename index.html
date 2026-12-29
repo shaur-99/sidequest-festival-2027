@@ -1137,6 +1137,7 @@ button { font: inherit; color: inherit; }
 #opening .op-count__sold { margin: 0; font-family: var(--font-1); font-size: clamp(44px, 6.4vw, 96px); font-weight: 500; line-height: .9; letter-spacing: -.045em; }
 @media (max-width: 860px) { #opening .op-count__sold { font-size: clamp(40px, 12vw, 64px); line-height: .95; letter-spacing: -.04em; } }
 #opening .op-count__next { margin-top: 14px; white-space: nowrap; }
+@media (max-width: 860px) { #opening .op-count__sold { font-size: min(10.5vw, 64px); white-space: nowrap; } }
 @media (max-width: 860px) { #opening .op-count__next { margin-top: 12px; font-size: 15px; opacity: .85; } }
 }
 @layer sections {
@@ -1232,7 +1233,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <!-- TICKETS ARE LIVE (was Sold out / Next drop coming soon). The countdown was replaced; it is in git history if another release goes up. Get tickets opens the Ticket Tailor shop popup. To show a Sold out popup instead, restore #soldout-dialog from git history (commit 71a3d15). -->
     <div class="op-count op-count--sold">
       <p class="op-count__label" id="op-count-label" hidden>Tickets</p>
-      <p class="op-count__sold">Tickets are live</p>
+      <p class="op-count__sold">TICKETS LIVE NOW</p>
     </div>
     <h1 class="op-title m-text-2" id="opening-title" style="--len:10"><span class="op-word op-word--a">2027</span> <span class="op-word op-word--b">IS</span> <span class="op-word op-word--c">ON</span></h1>
     <div class="op-lower">
