@@ -62,6 +62,7 @@ async function tt(path, params) {
 
 // Every valid admission ticket for this event that the email bought (buyer on the order)
 // or holds (attendee email on the ticket). Returns [{ id, name }].
+let lastVia = {};
 export async function ticketsForEmail(rawEmail) {
   const email = String(rawEmail || '').trim().toLowerCase();
   if (!EMAIL_RE.test(email)) return null;
@@ -73,24 +74,49 @@ export async function ticketsForEmail(rawEmail) {
     if (!found.has(t.id)) found.set(t.id, { id: t.id, name: firstName(t) });
   };
 
-  // The event is filtered here rather than in the query, so it works whether SQ_EVENT_ID is a series or an event id.
-  const results = await Promise.allSettled([tt('orders', { email, limit: '100' }), tt('issued_tickets', { email, limit: '100' })]);
+  // Ticket Tailor has rejected some filter combinations with "One or more fields failed validation" (400).
+  // So try the email filter first, and if it is refused, page through the list and match the email here.
+  // The event is always checked here rather than in the query, so a series or an event id both work.
+  const own = value => !masked(value) && value.trim().toLowerCase() === email;
+  const via = {};
+  const lookup = async (path, emailOf) => {
+    for (const params of [{ email, limit: '100' }, { email }]) {
+      try {
+        const rows = await tt(path, params);
+        if (rows.length <= MAX_ROWS_FOR_ONE_EMAIL) { via[path] = `filter(${Object.keys(params).join('+')})`; return rows; }
+        console.error(`${path} returned ${rows.length} rows for one email; the filter was ignored, scanning instead.`);
+        break;
+      } catch (e) { if (e.status !== 502 || !/ 400/.test(e.detail || '')) throw e; }
+    }
+    const all = [];
+    let after = '', limit = '100';
+    for (let page = 0; page < 60; page++) {
+      const params = { ...(limit ? { limit } : {}), ...(after ? { starting_after: after } : {}) };
+      let rows;
+      try { rows = await tt(path, params); }
+      catch (e) { if (limit && / 400/.test(e.detail || '')) { limit = ''; page--; continue; } throw e; }
+      if (!rows.length || rows[rows.length - 1].id === after) break;
+      all.push(...rows);
+      after = rows[rows.length - 1].id;
+    }
+    const mine = all.filter(r => own(emailOf(r)));
+    via[path] = `scan(${all.length} rows, ${all.filter(r => masked(emailOf(r))).length} masked, ${mine.length} match)`;
+    return mine;
+  };
+  const results = await Promise.allSettled([
+    lookup('orders', o => o.buyer_details?.email ?? o.email),
+    lookup('issued_tickets', t => t.email),
+  ]);
   const failed = results.filter(r => r.status === 'rejected');
   if (failed.length === results.length) {
     const e = failed[0].reason;
     e.detail = failed.map(r => r.reason?.detail || r.reason?.message).join(' | ');
     throw e;
   }
-  failed.forEach(r => console.error('One Ticket Tailor lookup failed; using the other:', r.reason?.message));
-  // If Ticket Tailor ignored the email filter, keep only rows that visibly carry this email; masked rows can't be trusted then.
-  const own = row => !masked(row) && row.trim().toLowerCase() === email;
-  const trim = (rows, emailOf, label) => {
-    if (rows.length <= MAX_ROWS_FOR_ONE_EMAIL) return rows;
-    console.error(`${label} lookup returned ${rows.length} rows for one email; keeping only exact email matches.`);
-    return rows.filter(r => own(emailOf(r)));
-  };
-  const orders = trim(results[0].value ?? [], o => o.buyer_details?.email ?? o.email, 'Orders');
-  const issued = trim(results[1].value ?? [], t => t.email, 'Issued tickets');
+  failed.forEach(r => console.error('One Ticket Tailor lookup failed; using the other:', r.reason?.detail || r.reason?.message));
+  lastVia = via;
+  const orders = results[0].value ?? [];
+  const issued = results[1].value ?? [];
 
   for (const order of orders) {
     if (order.status && order.status !== 'completed') continue;
@@ -135,7 +161,7 @@ async function routeTickets(req) {
     const r = await s.get(`req/${t.id}`, { type: 'json' });
     return { id: t.id, number: i + 1, name: t.name, song: r?.song ?? null };
   }));
-  return json(200, { tickets: withSongs, closed: await isClosed(s) });
+  return json(200, { tickets: withSongs, closed: await isClosed(s), via: lastVia });
 }
 
 async function routeSave(req) {
