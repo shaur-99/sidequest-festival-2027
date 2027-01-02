@@ -155,9 +155,9 @@
   };
   const nextBtn = $('[data-action="next"]');
   const showDone = (t, already) => {
-    out('donetext').textContent = already
-      ? `${who(t)} already had a song locked in, so that one stays.`
-      : `${t.name ? `${t.name}'s` : 'Your'} song is with the DJs. See you on the floor on Sat 9 Jan.`;
+    // Only shown when the ticket already had a song, so the guest knows their new pick didn't replace it.
+    out('donetext').textContent = already ? `${who(t)} already had a song locked in, so that one stays.` : '';
+    out('donetext').hidden = !already;
     out('donesong').replaceChildren(t.song ? songCard(t.song, `Ticket ${t.number}`) : '');
     const done = state.tickets.filter(x => x.song).length, n = state.tickets.length;
     out('progress').textContent = n > 1 ? `${done} of ${n} tickets on this email have a song` : '';

@@ -1204,7 +1204,8 @@ button { font: inherit; color: inherit; }
 #opening .sra__song { margin-top: 22px; padding: 14px; border: 1px solid color-mix(in srgb, var(--color-3) 14%, transparent); border-radius: 18px; background: color-mix(in srgb, var(--color-4) 55%, transparent); }
 #opening [data-step="done"] .sra__kicker { margin-top: 14px; }
 #opening .sra__invite { margin-top: 26px; padding: 22px; border-radius: 20px; background: color-mix(in srgb, var(--color-1) 55%, transparent); border: 1px solid color-mix(in srgb, var(--color-3) 18%, transparent); }
-#opening .sra__invite-text { font-size: 17px; font-weight: 500; line-height: 1.35; text-wrap: balance; }
+#opening .sra__invite-h { margin: 0; font-family: var(--font-1); font-size: clamp(20px, 6vw, 34px); font-weight: 500; line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
+#opening .sra__invite-sub { margin-top: 8px; font-size: 15px; line-height: 1.4; opacity: .85; }
 #opening .sra__copy { margin-top: 16px; width: 100%; min-height: 56px; font-size: 17px; }
 #opening .sra__invite-link { margin-top: 10px; font-size: 13px; opacity: .75; }
 #opening .sra__actions { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px; }
@@ -1377,11 +1378,12 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <div class="sra__step" data-step="done" hidden>
           <span class="sra__tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
           <h2 class="sra__h sra__h--big" tabindex="-1">Locked in</h2>
-          <p class="sra__sub" data-out="donetext"></p>
+          <p class="sra__sub" data-out="donetext" hidden></p>
           <div class="sra__song" data-out="donesong"></div>
           <p class="sra__kicker" data-out="progress"></p>
           <div class="sra__invite">
-            <p class="sra__invite-text">Invite your friends if you haven't already. Here's a discount link for them.</p>
+            <h3 class="sra__invite-h">INVITE YOUR FRIENDS</h3>
+            <p class="sra__invite-sub">Discount code for the friend group</p>
             <button class="m-btn sra__copy" type="button" data-action="copy" data-link="https://sidequesttt.com/close-friends"><span class="m-btn__label" data-out="copylabel">Copy invite link</span></button>
             <p class="sra__invite-link">sidequesttt.com/close-friends</p>
           </div>
@@ -1554,9 +1556,9 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   };
   const nextBtn = $('[data-action="next"]');
   const showDone = (t, already) => {
-    out('donetext').textContent = already
-      ? `${who(t)} already had a song locked in, so that one stays.`
-      : `${t.name ? `${t.name}'s` : 'Your'} song is with the DJs. See you on the floor on Sat 9 Jan.`;
+    // Only shown when the ticket already had a song, so the guest knows their new pick didn't replace it.
+    out('donetext').textContent = already ? `${who(t)} already had a song locked in, so that one stays.` : '';
+    out('donetext').hidden = !already;
     out('donesong').replaceChildren(t.song ? songCard(t.song, `Ticket ${t.number}`) : '');
     const done = state.tickets.filter(x => x.song).length, n = state.tickets.length;
     out('progress').textContent = n > 1 ? `${done} of ${n} tickets on this email have a song` : '';

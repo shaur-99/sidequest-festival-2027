@@ -62,7 +62,8 @@
 #opening .sra__song { margin-top: 22px; padding: 14px; border: 1px solid color-mix(in srgb, var(--color-3) 14%, transparent); border-radius: 18px; background: color-mix(in srgb, var(--color-4) 55%, transparent); }
 #opening [data-step="done"] .sra__kicker { margin-top: 14px; }
 #opening .sra__invite { margin-top: 26px; padding: 22px; border-radius: 20px; background: color-mix(in srgb, var(--color-1) 55%, transparent); border: 1px solid color-mix(in srgb, var(--color-3) 18%, transparent); }
-#opening .sra__invite-text { font-size: 17px; font-weight: 500; line-height: 1.35; text-wrap: balance; }
+#opening .sra__invite-h { margin: 0; font-family: var(--font-1); font-size: clamp(20px, 6vw, 34px); font-weight: 500; line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
+#opening .sra__invite-sub { margin-top: 8px; font-size: 15px; line-height: 1.4; opacity: .85; }
 #opening .sra__copy { margin-top: 16px; width: 100%; min-height: 56px; font-size: 17px; }
 #opening .sra__invite-link { margin-top: 10px; font-size: 13px; opacity: .75; }
 #opening .sra__actions { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px; }
