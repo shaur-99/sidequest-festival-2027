@@ -62,16 +62,18 @@ async function tt(path, params) {
 
 // Every valid admission ticket for this event that the email bought (buyer on the order)
 // or holds (attendee email on the ticket). Returns [{ id, name }].
-let lastVia = {};
 export async function ticketsForEmail(rawEmail) {
   const email = String(rawEmail || '').trim().toLowerCase();
   if (!EMAIL_RE.test(email)) return null;
   const id = eventId();
   const found = new Map();
-  const add = (t, orderOk) => {
+  const add = (t, orderOk, fallbackName = '') => {
     if (!isAdmission(t) || !inEvent(t, id)) return;
     if (!orderOk && !masked(t.email) && t.email.trim().toLowerCase() !== email) return;
-    if (!found.has(t.id)) found.set(t.id, { id: t.id, name: firstName(t) });
+    const name = firstName(t) || fallbackName;
+    const had = found.get(t.id);
+    if (!had) found.set(t.id, { id: t.id, name });
+    else if (!had.name && name) had.name = name;
   };
 
   // Ticket Tailor has rejected some filter combinations with "One or more fields failed validation" (400).
@@ -114,7 +116,6 @@ export async function ticketsForEmail(rawEmail) {
     throw e;
   }
   failed.forEach(r => console.error('One Ticket Tailor lookup failed; using the other:', r.reason?.detail || r.reason?.message));
-  lastVia = via;
   const orders = results[0].value ?? [];
   const issued = results[1].value ?? [];
 
@@ -124,7 +125,9 @@ export async function ticketsForEmail(rawEmail) {
     if (!masked(buyer) && buyer.trim().toLowerCase() !== email) continue;
     const summary = order.event_summary ?? {};
     if (!inEvent({ event_series_id: summary.event_series_id, event_id: summary.event_id }, id)) continue;
-    for (const t of Array.isArray(order.issued_tickets) ? order.issued_tickets : []) add(t, true);
+    // A ticket often has no holder name of its own; then the buyer's first name is used.
+    const buyerName = firstName(order.buyer_details ?? {}) || firstName({ full_name: order.buyer_details?.name });
+    for (const t of Array.isArray(order.issued_tickets) ? order.issued_tickets : []) add(t, true, buyerName);
   }
   for (const t of issued) add(t, false);
 
@@ -161,7 +164,7 @@ async function routeTickets(req) {
     const r = await s.get(`req/${t.id}`, { type: 'json' });
     return { id: t.id, number: i + 1, name: t.name, song: r?.song ?? null };
   }));
-  return json(200, { tickets: withSongs, closed: await isClosed(s), via: lastVia });
+  return json(200, { tickets: withSongs, closed: await isClosed(s) });
 }
 
 async function routeSave(req) {
