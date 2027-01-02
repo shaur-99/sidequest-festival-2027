@@ -62,6 +62,7 @@
     const n = state.tickets.length;
     out('count').textContent = n === 1 ? 'Your ticket' : `${n} tickets on this email`;
     out('closed').hidden = !state.closed;
+    out('ticketinvite').hidden = !state.tickets.some(t => t.song); // once they've picked, invite friends here too
     const list = out('tickets'); list.replaceChildren();
     for (const t of state.tickets) {
       const li = el('li', 'sra__ticket');
@@ -144,7 +145,7 @@
   // Step 4
   let copyTimer;
   const copyInvite = async btn => {
-    const link = btn.dataset.link, lbl = out('copylabel');
+    const link = btn.dataset.link, lbl = btn.querySelector('.m-btn__label');
     let ok = false;
     try { await navigator.clipboard.writeText(link); ok = true; } catch {
       const t = document.createElement('textarea'); t.value = link; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';

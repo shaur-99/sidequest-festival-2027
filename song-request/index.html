@@ -1354,6 +1354,12 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
           <p class="sra__sub">Each ticket gets one song. Once a song is locked in, it can't be changed.</p>
           <p class="sra__msg" data-out="closed" hidden>Requests are closed for this event.</p>
           <ul class="sra__tickets" data-out="tickets"></ul>
+          <div class="sra__invite" data-out="ticketinvite" hidden>
+            <h3 class="sra__invite-h">INVITE YOUR FRIENDS</h3>
+            <p class="sra__invite-sub">Discount code for the friend group</p>
+            <button class="m-btn sra__copy" type="button" data-action="copy" data-link="https://sidequesttt.com/close-friends"><span class="m-btn__label">Copy invite link</span></button>
+            <p class="sra__invite-link">sidequesttt.com/close-friends</p>
+          </div>
         </div>
 
         <!-- Step 3: pick a song for one ticket -->
@@ -1384,7 +1390,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
           <div class="sra__invite">
             <h3 class="sra__invite-h">INVITE YOUR FRIENDS</h3>
             <p class="sra__invite-sub">Discount code for the friend group</p>
-            <button class="m-btn sra__copy" type="button" data-action="copy" data-link="https://sidequesttt.com/close-friends"><span class="m-btn__label" data-out="copylabel">Copy invite link</span></button>
+            <button class="m-btn sra__copy" type="button" data-action="copy" data-link="https://sidequesttt.com/close-friends"><span class="m-btn__label">Copy invite link</span></button>
             <p class="sra__invite-link">sidequesttt.com/close-friends</p>
           </div>
           <div class="sra__actions">
@@ -1463,6 +1469,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     const n = state.tickets.length;
     out('count').textContent = n === 1 ? 'Your ticket' : `${n} tickets on this email`;
     out('closed').hidden = !state.closed;
+    out('ticketinvite').hidden = !state.tickets.some(t => t.song); // once they've picked, invite friends here too
     const list = out('tickets'); list.replaceChildren();
     for (const t of state.tickets) {
       const li = el('li', 'sra__ticket');
@@ -1545,7 +1552,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   // Step 4
   let copyTimer;
   const copyInvite = async btn => {
-    const link = btn.dataset.link, lbl = out('copylabel');
+    const link = btn.dataset.link, lbl = btn.querySelector('.m-btn__label');
     let ok = false;
     try { await navigator.clipboard.writeText(link); ok = true; } catch {
       const t = document.createElement('textarea'); t.value = link; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
