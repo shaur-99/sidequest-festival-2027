@@ -18,7 +18,8 @@ s = re.sub(r'(<meta property="og:title" content=")[^"]*', r'\g<1>' + T, s, count
 one('<meta property="og:url" content="https://sidequesttt.com/">', '<meta property="og:url" content="https://sidequesttt.com/song-request/">')
 one('<link rel="preconnect" href="https://images.unsplash.com">', '<link rel="preconnect" href="https://is1-ssl.mzstatic.com">')
 
-a = s.index('    <!-- SOLD OUT.'); b = s.index('    <h1 class="op-title')
+m = re.search(r'\n(    <!--[^\n]*-->\n)?    <div class="op-count', s); assert m, 'op-count block not found'
+a = m.start() + 1; b = s.index('    <h1 class="op-title')
 s = s[:a] + s[b:]
 one('<a class="op-brand" href="#opening">Sidequest</a>', '<a class="op-brand" href="/">Sidequest</a>')
 s = re.sub(r'<h1 class="op-title m-text-2" id="opening-title" style="--len:10">.*?</h1>',

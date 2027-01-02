@@ -72,4 +72,26 @@
   #opening .sra__go, #opening .sra__row .sra__input { flex: 1 1 100%; }
   #opening .sra__actions > * { flex: 1 1 100%; }
 }
+/* Desktop: everything on one centred column. */
+@media (min-width: 861px) {
+  #opening .op-title { justify-self: center; text-align: center; margin-left: 0; font-size: min(15vw, 200px, calc((100vw - 2 * var(--space-1) - 2 * var(--space-2)) / (var(--len) * .52))); }
+  #opening .op-lower { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  #opening .op-tag { max-width: none; white-space: normal; text-align: center; }
+  #opening .sra { width: min(640px, 100%); margin-inline: auto; }
+  #opening .sra__row { justify-content: center; }
+  #opening .sra__find .sra__msg { text-align: left; }
+  #opening .sra__go { min-height: 56px; padding: 0 32px; font-size: 17px; }
+  #opening .sra__find .sra__input { height: 56px; font-size: 17px; }
+  #opening.is-deep .op-lower { grid-row: 2 / 5; align-self: center; margin-block: clamp(20px, 4svh, 48px); }
+  #opening.is-deep .sra { width: min(640px, 100%); padding: 36px 40px 30px; text-align: left; }
+  #opening.is-deep [data-step="done"] { text-align: center; }
+  #opening.is-deep [data-step="done"] .sra__tick { margin-inline: auto; }
+  #opening.is-deep [data-step="done"] .sra__sub { margin-inline: auto; max-width: 40ch; }
+  #opening.is-deep [data-step="done"] .sra__actions { justify-content: center; }
+  #opening.is-deep [data-step="done"] .sra__song { text-align: left; }
+  #opening .sra__sub { font-size: 16px; }
+  #opening .sra__results { max-height: min(52svh, 520px); overflow-y: auto; padding-right: 4px; scrollbar-width: thin; }
+  #opening .sra__bar { position: static; margin: 16px 0 0; padding: 0; background: none; }
+  #opening .sra__actions > * { flex: 1 1 0; }
+}
 }
