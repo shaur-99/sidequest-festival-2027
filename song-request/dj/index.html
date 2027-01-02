@@ -116,16 +116,16 @@ tbody tr:last-child > * { border-bottom: 0; }
     $('toggle').textContent = data.closed ? 'Reopen requests' : 'Close requests';
     const head = $('head'), rows = $('rows'); head.replaceChildren(); rows.replaceChildren();
     const hr = cell('tr');
-    const cols = view === 'top' ? [['#', 'num', '6%'], ['Song', '', '42%'], ['Artist', '', '26%'], ['Requests', 'num', '12%'], ['Last request', 'num', '14%']]
-                                : [['When', '', '14%'], ['Song', '', '44%'], ['Artist', '', '26%'], ['Ticket', '', '16%']];
+    const cols = view === 'top' ? [['#', 'num', '5%'], ['Song', '', '32%'], ['Artist', '', '19%'], ['Requested by', '', '24%'], ['Requests', 'num', '9%'], ['Last request', 'num', '11%']]
+                                : [['When', '', '14%'], ['Song', '', '38%'], ['Artist', '', '24%'], ['Requested by', '', '24%']];
     for (const [t, c, w] of cols) { const th = cell('th', t, c); th.scope = 'col'; th.style.width = w; hr.append(th); }
     head.append(hr);
     const list = view === 'top' ? data.songs : data.requests;
     if (!list.length) { const tr = cell('tr'); const td = cell('td', 'No requests yet.', 'empty'); td.colSpan = cols.length; tr.append(td); rows.append(tr); return; }
     list.forEach((r, i) => {
       const tr = cell('tr');
-      if (view === 'top') tr.append(cell('td', i + 1, 'num muted'), songCell(r), cell('td', r.artist, 'muted'), cell('td', r.count, 'num'), cell('td', ago(r.last), 'num muted'));
-      else tr.append(cell('td', ago(r.at), 'muted'), songCell(r.song), cell('td', r.song.artist, 'muted'), cell('td', r.name || 'Guest', 'muted'));
+      if (view === 'top') tr.append(cell('td', i + 1, 'num muted'), songCell(r), cell('td', r.artist, 'muted'), cell('td', (r.by || []).join(', ')), cell('td', r.count, 'num'), cell('td', ago(r.last), 'num muted'));
+      else tr.append(cell('td', ago(r.at), 'muted'), songCell(r.song), cell('td', r.song.artist, 'muted'), cell('td', r.name || 'Guest'));
       rows.append(tr);
     });
   };
@@ -159,8 +159,8 @@ tbody tr:last-child > * { border-bottom: 0; }
   });
   $('csv').addEventListener('click', () => {
     const q = v => `"${String(v).replace(/"/g, '""')}"`;
-    const lines = [['Rank', 'Song', 'Artist', 'Requests', 'Apple Music ID'].map(q).join(',')]
-      .concat(data.songs.map((s, i) => [i + 1, s.title, s.artist, s.count, s.id].map(q).join(',')));
+    const lines = [['Rank', 'Song', 'Artist', 'Requests', 'Requested by', 'Apple Music ID'].map(q).join(',')]
+      .concat(data.songs.map((s, i) => [i + 1, s.title, s.artist, s.count, (s.by || []).join(', '), s.id].map(q).join(',')));
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
     a.download = 'sidequest-song-requests.csv'; a.click(); URL.revokeObjectURL(a.href);

@@ -225,8 +225,9 @@ async function routeAdmin(req) {
   const songs = new Map();
   for (const e of entries) {
     const k = e.song.id;
-    const row = songs.get(k) ?? { ...e.song, count: 0, last: '' };
+    const row = songs.get(k) ?? { ...e.song, count: 0, last: '', by: [] };
     row.count += 1;
+    row.by.push(e.name || 'Guest');
     if (e.at > row.last) row.last = e.at;
     songs.set(k, row);
   }
