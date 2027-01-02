@@ -1203,7 +1203,11 @@ button { font: inherit; color: inherit; }
 #opening [data-step="done"] .sra__h { margin-top: 22px; }
 #opening .sra__song { margin-top: 22px; padding: 14px; border: 1px solid color-mix(in srgb, var(--color-3) 14%, transparent); border-radius: 18px; background: color-mix(in srgb, var(--color-4) 55%, transparent); }
 #opening [data-step="done"] .sra__kicker { margin-top: 14px; }
-#opening .sra__actions { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; }
+#opening .sra__invite { margin-top: 26px; padding: 22px; border-radius: 20px; background: color-mix(in srgb, var(--color-1) 55%, transparent); border: 1px solid color-mix(in srgb, var(--color-3) 18%, transparent); }
+#opening .sra__invite-text { font-size: 17px; font-weight: 500; line-height: 1.35; text-wrap: balance; }
+#opening .sra__copy { margin-top: 16px; width: 100%; min-height: 56px; font-size: 17px; }
+#opening .sra__invite-link { margin-top: 10px; font-size: 13px; opacity: .75; }
+#opening .sra__actions { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px; }
 #opening .sra__actions > * { min-height: 52px; }
 @media (max-width: 860px) {
   #opening .op-one { height: auto; min-height: calc(100svh - 2 * var(--space-1)); }
@@ -1376,8 +1380,13 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
           <p class="sra__sub" data-out="donetext"></p>
           <div class="sra__song" data-out="donesong"></div>
           <p class="sra__kicker" data-out="progress"></p>
+          <div class="sra__invite">
+            <p class="sra__invite-text">Invite your friends if you haven't already. Here's a discount link for them.</p>
+            <button class="m-btn sra__copy" type="button" data-action="copy" data-link="https://sidequesttt.com/close-friends"><span class="m-btn__label" data-out="copylabel">Copy invite link</span></button>
+            <p class="sra__invite-link">sidequesttt.com/close-friends</p>
+          </div>
           <div class="sra__actions">
-            <button class="m-btn" type="button" data-action="next" hidden><span class="m-btn__label" data-out="nextlabel">Pick for the next ticket</span></button>
+            <button class="m-btn-2" type="button" data-action="next" hidden><span class="m-btn__label" data-out="nextlabel">Pick for the next ticket</span></button>
             <button class="m-btn-2" type="button" data-action="tickets"><span class="m-btn__label">Back to my tickets</span></button>
           </div>
         </div>
@@ -1532,6 +1541,17 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   });
 
   // Step 4
+  let copyTimer;
+  const copyInvite = async btn => {
+    const link = btn.dataset.link, lbl = out('copylabel');
+    let ok = false;
+    try { await navigator.clipboard.writeText(link); ok = true; } catch {
+      const t = document.createElement('textarea'); t.value = link; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.append(t); t.select(); try { ok = document.execCommand('copy'); } catch {} t.remove();
+    }
+    lbl.textContent = ok ? 'Link copied' : link;
+    clearTimeout(copyTimer); copyTimer = setTimeout(() => { lbl.textContent = 'Copy invite link'; }, 2500);
+  };
   const nextBtn = $('[data-action="next"]');
   const showDone = (t, already) => {
     out('donetext').textContent = already
@@ -1550,6 +1570,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   app.addEventListener('click', e => {
     const action = e.target.closest('[data-action]')?.dataset.action;
     if (action === 'tickets') { renderTickets(); show('tickets'); }
+    if (action === 'copy') copyInvite(e.target.closest('[data-action]'));
     if (action === 'restart') { try { sessionStorage.removeItem('sq-song-email'); } catch {} find.reset(); say(findMsg, ''); show('email'); find.email.focus(); }
   });
 

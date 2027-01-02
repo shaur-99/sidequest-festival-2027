@@ -142,6 +142,17 @@
   });
 
   // Step 4
+  let copyTimer;
+  const copyInvite = async btn => {
+    const link = btn.dataset.link, lbl = out('copylabel');
+    let ok = false;
+    try { await navigator.clipboard.writeText(link); ok = true; } catch {
+      const t = document.createElement('textarea'); t.value = link; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.append(t); t.select(); try { ok = document.execCommand('copy'); } catch {} t.remove();
+    }
+    lbl.textContent = ok ? 'Link copied' : link;
+    clearTimeout(copyTimer); copyTimer = setTimeout(() => { lbl.textContent = 'Copy invite link'; }, 2500);
+  };
   const nextBtn = $('[data-action="next"]');
   const showDone = (t, already) => {
     out('donetext').textContent = already
@@ -160,6 +171,7 @@
   app.addEventListener('click', e => {
     const action = e.target.closest('[data-action]')?.dataset.action;
     if (action === 'tickets') { renderTickets(); show('tickets'); }
+    if (action === 'copy') copyInvite(e.target.closest('[data-action]'));
     if (action === 'restart') { try { sessionStorage.removeItem('sq-song-email'); } catch {} find.reset(); say(findMsg, ''); show('email'); find.email.focus(); }
   });
 
