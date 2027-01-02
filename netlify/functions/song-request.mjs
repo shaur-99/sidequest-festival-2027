@@ -34,7 +34,7 @@ const eventId = () => String(process.env.SQ_EVENT_ID || '2542022').replace(/^(es
 const masked = value => typeof value !== 'string' || !value.includes('@') || value.includes('*');
 const firstName = t => {
   const name = String(t.first_name || t.full_name || '').trim().split(/\s+/)[0];
-  return name ? name.slice(0, 40) : '';
+  return name ? (name.charAt(0).toUpperCase() + name.slice(1)).slice(0, 40) : '';
 };
 const isAdmission = t => t && typeof t.id === 'string' && (t.status ?? 'valid') === 'valid' && !t.add_on_id;
 const inEvent = (t, id) => {
