@@ -50,9 +50,11 @@ async function tt(path, params) {
     headers: { Accept: 'application/json', Authorization: `Basic ${Buffer.from(`${key}:`).toString('base64')}` },
   });
   if (!res.ok) {
-    console.error(`Ticket Tailor ${path} failed (${res.status}):`, await res.text().catch(() => ''));
+    const text = await res.text().catch(() => '');
+    console.error(`Ticket Tailor ${path} failed (${res.status}):`, text);
+    let reason = ''; try { const b = JSON.parse(text); reason = String(b.message || b.error || b.errors?.[0]?.message || '').slice(0, 160); } catch {}
     const bad = res.status === 401 || res.status === 403;
-    throw Object.assign(new Error(`Ticket Tailor ${path} returned ${res.status}`), { status: bad ? 503 : 502, code: bad ? 'bad_key' : 'tt_error' });
+    throw Object.assign(new Error(`Ticket Tailor ${path} returned ${res.status}`), { status: bad ? 503 : 502, code: bad ? 'bad_key' : 'tt_error', detail: `${path} ${res.status}${reason ? `: ${reason}` : ''}` });
   }
   const body = await res.json();
   return Array.isArray(body?.data) ? body.data : [];
@@ -74,7 +76,11 @@ export async function ticketsForEmail(rawEmail) {
   // The event is filtered here rather than in the query, so it works whether SQ_EVENT_ID is a series or an event id.
   const results = await Promise.allSettled([tt('orders', { email, limit: '100' }), tt('issued_tickets', { email, limit: '100' })]);
   const failed = results.filter(r => r.status === 'rejected');
-  if (failed.length === results.length) throw failed[0].reason;
+  if (failed.length === results.length) {
+    const e = failed[0].reason;
+    e.detail = failed.map(r => r.reason?.detail || r.reason?.message).join(' | ');
+    throw e;
+  }
   failed.forEach(r => console.error('One Ticket Tailor lookup failed; using the other:', r.reason?.message));
   // If Ticket Tailor ignored the email filter, keep only rows that visibly carry this email; masked rows can't be trusted then.
   const own = row => !masked(row) && row.trim().toLowerCase() === email;
@@ -231,7 +237,8 @@ export default async (req) => {
     return json(404, { error: 'not_found' });
   } catch (error) {
     console.error(error);
-    return json(error.status || 500, { error: error.code || (error.status === 503 ? 'not_set_up' : 'server_error') });
+    // detail is Ticket Tailor's own error message (no ticket or guest data), so a failed lookup can be diagnosed.
+    return json(error.status || 500, { error: error.code || (error.status === 503 ? 'not_set_up' : 'server_error'), detail: error.detail });
   }
 };
 
